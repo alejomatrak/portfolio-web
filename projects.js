@@ -4,6 +4,7 @@
 //   vimeo: el número del video en Vimeo.  thumb: el id de la miniatura de Vimeo.  cover: portada propia (opcional).
 //   file: video propio en la carpeta videos/ (en vez de Vimeo).  ratio: proporción si no es 16:9.
 //   loop: video corto que corre solo, sin sonido, como un GIF.
+//   group: (opcional) parte la sección en bloques con su propio subtítulo, uno por cada nombre distinto.
 //   images: fotos (carpeta img/), van juntas en una misma tarjeta.
 const SECTIONS = [
   {
@@ -45,12 +46,15 @@ const SECTIONS = [
   {
     id: 'binance',
     title: 'Binance',
+    titleLogo: 'img/logo-binance.svg',
+    titleMark: true, // logo de marca: a la altura de un título normal
     client: 'Binance LATAM',
     year: '2026',
     items: [
       {
         title: 'Approved',
         role: 'AI film',
+        group: 'Binance AI',
         file: 'videos/binance-transaccion-aprobada.mp4',
         cover: 'img/binance-transaccion-aprobada.jpg',
         ratio: '9 / 16',
@@ -58,6 +62,7 @@ const SECTIONS = [
       {
         title: 'Just Curious',
         role: 'VFX & edit',
+        group: 'Binance AI',
         file: 'videos/binance-la-curiosa.mp4',
         cover: 'img/binance-la-curiosa.jpg',
         ratio: '9 / 16',
@@ -65,20 +70,23 @@ const SECTIONS = [
       {
         title: 'Daniel',
         role: 'AI animation',
+        group: 'Binance AI',
         file: 'videos/binance-historias-daniel.mp4',
         cover: 'img/binance-historias-daniel.jpg',
         ratio: '9 / 16',
       },
       {
         title: 'bStock',
-        role: 'UGC ad · edit',
+        role: 'Edit & motion',
+        group: 'Binance UGC',
         file: 'videos/binance-accion-o-bstock.mp4',
         cover: 'img/binance-accion-o-bstock.jpg',
         ratio: '9 / 16',
       },
       {
         title: 'Yes / No',
-        role: 'UGC ad · edit',
+        role: 'Edit & motion',
+        group: 'Binance UGC',
         file: 'videos/binance-lo-que-si.mp4',
         cover: 'img/binance-lo-que-si.jpg',
         ratio: '9 / 16',
@@ -289,7 +297,7 @@ const REEL = {
 const BRANDS = [
   { name: 'Motion Graphics', open: 'motion-graphics', logo: 'img/logo-motion.png', size: 1.15, keep: true, wide: true }, // rótulo del reel con estela roja
   { name: 'AI Workflow', open: 'ia-workflow', logo: 'img/logo-ia.png', size: 1.9, keep: true }, // rótulo cromado años 2000
-  { name: 'Binance', open: 'binance', logo: 'img/logo-binance.svg', size: 0.55 },
+  { name: 'Binance', open: 'binance', logo: 'img/logo-binance.svg', size: 0.72 },
   { name: 'Hazlo', open: 'hazlo', logo: 'img/logo-hazlo.png', size: 0.5 },
   { name: 'Huawei', open: 'huawei', logo: 'img/logo-huawei.png', size: 1.5 },
   { name: 'Four Seasons', open: 'casa-medina', logo: 'img/logo-fourseasons.svg', size: 1.45 },

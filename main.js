@@ -47,14 +47,17 @@ const reelSection = { id: REEL.id, title: REEL.title, client: REEL.client, year:
 $('feed').innerHTML = [...SECTIONS, reelSection].map((s, i) => {
   const row = s.items.filter((p) => !p.images); // videos y bucles, en la fila que se desliza
   const below = s.items.filter((p) => p.images); // fotos, debajo de la fila
+  const groups = [...new Set(row.map((p) => p.group).filter(Boolean))]; // bloques dentro de la sección (ej. AI / UGC)
   return `
   <article class="project" id="${s.id}">
     <p class="eyebrow"><b>${s === reelSection ? 'Reel' : pad(i + 1)}</b> / ${s.client} · ${s.year}</p>
     <header class="head">
-      <h2>${s.titleLogo ? `<img class="title-logo${s.titleWide ? ' wide' : ''}" src="${s.titleLogo}" alt="${s.title}">` : s.title}</h2>
-      ${row.length > 1 ? `<div class="arrows"><button class="prev" aria-label="Previous">←</button><button class="next" aria-label="Next">→</button></div>` : ''}
+      <h2>${s.titleLogo ? `<img class="title-logo${s.titleWide ? ' wide' : ''}${s.titleMark ? ' mark' : ''}" src="${s.titleLogo}" alt="${s.title}">` : s.title}</h2>
+      ${row.length > 1 && !groups.length ? `<div class="arrows"><button class="prev" aria-label="Previous">←</button><button class="next" aria-label="Next">→</button></div>` : ''}
     </header>
-    <div class="track${row.length === 1 ? ' single' : ''}">${row.map(card).join('')}</div>
+    ${groups.length
+    ? `<div class="groups">${groups.map((g) => `<div class="group"><p class="sub"><b>${g}</b></p><div class="track">${row.filter((p) => p.group === g).map(card).join('')}</div></div>`).join('')}</div>`
+    : `<div class="track${row.length === 1 ? ' single' : ''}">${row.map(card).join('')}</div>`}
     ${below.map(photos).join('')}
   </article>`;
 }).join('');
