@@ -51,7 +51,7 @@ $('feed').innerHTML = [...SECTIONS, reelSection].map((s, i) => {
   <article class="project" id="${s.id}">
     <p class="eyebrow"><b>${s === reelSection ? 'Reel' : pad(i + 1)}</b> / ${s.client} · ${s.year}</p>
     <header class="head">
-      <h2>${s.titleLogo ? `<img class="title-logo" src="${s.titleLogo}" alt="${s.title}">` : s.title}</h2>
+      <h2>${s.titleLogo ? `<img class="title-logo${s.titleWide ? ' wide' : ''}" src="${s.titleLogo}" alt="${s.title}">` : s.title}</h2>
       ${row.length > 1 ? `<div class="arrows"><button class="prev" aria-label="Previous">←</button><button class="next" aria-label="Next">→</button></div>` : ''}
     </header>
     <div class="track${row.length === 1 ? ' single' : ''}">${row.map(card).join('')}</div>

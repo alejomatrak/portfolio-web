@@ -8,8 +8,10 @@
 const SECTIONS = [
   {
     id: 'motion-graphics',
-    title: 'Motion Graphics',
-    client: 'Motion design',
+    title: 'Made to Move',
+    titleLogo: 'img/title-made-to-move.png?v=1',
+    titleWide: true, // letrero largo: se ajusta al ancho en vez de a la altura
+    client: 'Motion graphics',
     year: '2026',
     items: [
       {
