@@ -43,6 +43,35 @@ const SECTIONS = [
     ],
   },
   {
+    id: 'binance',
+    title: 'Binance',
+    client: 'Binance LATAM',
+    year: '2026',
+    items: [
+      {
+        title: 'Approved',
+        role: 'AI film',
+        file: 'videos/binance-transaccion-aprobada.mp4',
+        cover: 'img/binance-transaccion-aprobada.jpg',
+        ratio: '9 / 16',
+      },
+      {
+        title: 'Just Curious',
+        role: 'VFX & edit',
+        file: 'videos/binance-la-curiosa.mp4',
+        cover: 'img/binance-la-curiosa.jpg',
+        ratio: '9 / 16',
+      },
+      {
+        title: 'Daniel',
+        role: 'AI animation',
+        file: 'videos/binance-historias-daniel.mp4',
+        cover: 'img/binance-historias-daniel.jpg',
+        ratio: '9 / 16',
+      },
+    ],
+  },
+  {
     id: 'casa-medina',
     title: 'Four Seasons',
     client: 'Four Seasons Casa Medina',
@@ -246,6 +275,7 @@ const REEL = {
 const BRANDS = [
   { name: 'Motion Graphics', open: 'motion-graphics', logo: 'img/logo-motion.png', size: 1.15, keep: true, wide: true }, // rótulo del reel con estela roja
   { name: 'AI Workflow', open: 'ia-workflow', logo: 'img/logo-ia.png', size: 1.9, keep: true }, // rótulo cromado años 2000
+  { name: 'Binance', open: 'binance', logo: 'img/logo-binance.svg', size: 0.55 },
   { name: 'Hazlo', open: 'hazlo', logo: 'img/logo-hazlo.png', size: 0.5 },
   { name: 'Huawei', open: 'huawei', logo: 'img/logo-huawei.png', size: 1.5 },
   { name: 'Four Seasons', open: 'casa-medina', logo: 'img/logo-fourseasons.svg', size: 1.45 },
