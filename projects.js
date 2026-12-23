@@ -69,6 +69,20 @@ const SECTIONS = [
         cover: 'img/binance-historias-daniel.jpg',
         ratio: '9 / 16',
       },
+      {
+        title: 'bStock',
+        role: 'UGC ad · edit',
+        file: 'videos/binance-accion-o-bstock.mp4',
+        cover: 'img/binance-accion-o-bstock.jpg',
+        ratio: '9 / 16',
+      },
+      {
+        title: 'Yes / No',
+        role: 'UGC ad · edit',
+        file: 'videos/binance-lo-que-si.mp4',
+        cover: 'img/binance-lo-que-si.jpg',
+        ratio: '9 / 16',
+      },
     ],
   },
   {
