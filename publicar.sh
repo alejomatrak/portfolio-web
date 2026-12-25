@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")"
 
 V=$(date +%Y%m%d%H%M%S)
-sed -i '' -E "s#(styles\.css|projects\.js|main\.js)\?v=[0-9]+#\1?v=$V#g" index.html
+sed -i '' -E "s#(styles\.css|projects\.js|comun\.js|main\.js|lista\.js)\?v=[0-9]+#\1?v=$V#g" index.html projects.html
 sed -i '' -E "s#(hero(-m)?\.jpg)\?v=[0-9]+#\1?v=$V#g" styles.css
 
 git add -A

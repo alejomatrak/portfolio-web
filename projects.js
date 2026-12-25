@@ -1,5 +1,6 @@
 // Edita aquí el trabajo: la página se arma sola a partir de estas listas.
-// Va por secciones de marca. Cada sección tiene su fila y su contenido se desliza hacia la derecha.
+// Va por secciones de marca; el orden y cuáles van juntas se decide en FEED, más abajo.
+// feature: true hace que la primera pieza de una sección con varias vaya grande, con la información al lado.
 // En cada pieza (items):
 //   vimeo: el número del video en Vimeo.  thumb: el id de la miniatura de Vimeo.  cover: portada propia (opcional).
 //   file: video propio en la carpeta videos/ (en vez de Vimeo).  ratio: proporción si no es 16:9.
@@ -94,8 +95,40 @@ const SECTIONS = [
     ],
   },
   {
+    id: 'chapstick',
+    title: 'ChapStick',
+    titleLogo: 'img/logo-chapstick.png',
+    aside: { cap: 'Edit', desc: 'Three vertical spots for social: On the Go, Vanilla and Cherry.' }, // la fila va a un lado y el logo con el texto al otro
+    client: 'ChapStick',
+    year: '2026',
+    items: [
+      {
+        title: 'On the Go',
+        role: 'Edit',
+        file: 'videos/chapstick-on-the-go.mp4',
+        cover: 'img/chapstick-on-the-go.jpg',
+        ratio: '9 / 16',
+      },
+      {
+        title: 'Vanilla',
+        role: 'Edit',
+        file: 'videos/chapstick-vanilla.mp4',
+        cover: 'img/chapstick-vanilla.jpg',
+        ratio: '9 / 16',
+      },
+      {
+        title: 'Cherry',
+        role: 'Edit',
+        file: 'videos/chapstick-cherry.mp4',
+        cover: 'img/chapstick-cherry.jpg',
+        ratio: '9 / 16',
+      },
+    ],
+  },
+  {
     id: 'casa-medina',
     title: 'Four Seasons',
+    feature: true,
     client: 'Four Seasons Casa Medina',
     year: '2026',
     items: [
@@ -106,6 +139,7 @@ const SECTIONS = [
         tools: ['Premiere Pro', 'After Effects'],
         file: 'videos/fs-casa-medina-80.mp4',
         cover: 'img/fs-casa-medina-80-cover.jpg',
+        coverZoom: 1.45, // la portada trae franjas negras: se amplía para taparlas
       },
       // Entregas de octubre para Boulevardier. versions: el mismo video con otro audio; se escoge debajo del título.
       {
@@ -273,36 +307,53 @@ const SECTIONS = [
         tools: ['Premiere Pro', 'After Effects', 'OBS'],
         file: 'videos/f4-esports.mp4',
         cover: 'img/f4-cover.jpg',
+        coverZoom: 1.28,
       },
     ],
   },
 ];
 
-// El reel va de último en la sección de trabajo; el botón de la portada baja hasta él.
+// El reel de la portada; el botón de la portada baja hasta él.
 const REEL = {
   id: 'reel',
-  title: 'Reel 2026',
+  title: 'Reel 2027',
   client: 'Alejandro Ariza',
-  year: '2026',
-  role: 'Direction, editing & color',
-  desc: 'One minute with the best of the year: brand films, social content and VFX.',
+  year: '2027',
+  role: 'Direction, editing & motion',
+  desc: 'Under a minute with the best of my work: brand films, social content, motion graphics and AI.',
   tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
-  vimeo: 1219110092,
-  thumb: '2191218801-d71556fa66d48fc5919c70d5a75594dc16ef520d69fe6a46e097fd2fccdd6d8a',
+  file: 'videos/reel-2027.mp4?v=12',
+  cover: 'img/reel-2027-cover.jpg',
+  ratio: '16 / 10',
 };
 
-// Logos de la portada. Al hacer clic bajan a la sección indicada en "open".
+// Orden de la página. Cada línea es una fila: una sola marca ocupa todo el ancho; varias van en columnas.
+const FEED = [
+  ['reel'],
+  ['motion-graphics'],
+  ['ia-workflow'],
+  ['casa-medina'],
+  ['huawei'],
+  ['chapstick'],
+  ['binance'],
+  ['hazlo'],
+  ['sony-inzone'],
+  ['vfx', 'ego-t4', 'f4'],
+];
+
+// Logos del listón de la portada, que se desliza en bucle. Al hacer clic bajan a la sección indicada en "open".
 // logo: archivo en img/ (o URL). Se pinta en blanco automáticamente, así que sirve un PNG negro o de color con fondo transparente.
 // keep: true deja el logo tal cual, sin repintarlo (para los que ya son blancos y tienen sombreado).
 // Si una marca no tiene logo todavía, se muestra el nombre en texto.
 // size: tamaño relativo del logo (1 = normal). Súbelo o bájalo para equilibrar la fila.
 const BRANDS = [
-  { name: 'Motion Graphics', open: 'motion-graphics', logo: 'img/logo-motion.png', size: 1.15, keep: true, wide: true }, // rótulo del reel con estela roja
+  { name: 'motion graphics', open: 'motion-graphics', serif: true }, // en texto, con la cursiva (Instrument Serif)
   { name: 'AI Workflow', open: 'ia-workflow', logo: 'img/logo-ia.png', size: 1.9, keep: true }, // rótulo cromado años 2000
+  { name: 'Four Seasons', open: 'casa-medina', logo: 'img/logo-fourseasons.svg', size: 1.45 },
+  { name: 'Huawei', open: 'huawei', logo: 'img/logo-huawei.png', size: 1.5 },
+  { name: 'ChapStick', open: 'chapstick', logo: 'img/logo-chapstick.png', size: 1.1, keep: true },
   { name: 'Binance', open: 'binance', logo: 'img/logo-binance.svg', size: 0.72 },
   { name: 'Hazlo', open: 'hazlo', logo: 'img/logo-hazlo.png', size: 0.5 },
-  { name: 'Huawei', open: 'huawei', logo: 'img/logo-huawei.png', size: 1.5 },
-  { name: 'Four Seasons', open: 'casa-medina', logo: 'img/logo-fourseasons.svg', size: 1.45 },
   { name: 'Sony', open: 'sony-inzone', logo: 'img/logo-sony.svg', size: 0.55, crop: true },
   { name: 'T4', open: 'ego-t4', logo: 'img/logo-t4.png', keep: true },
   { name: 'eGo', open: 'ego-t4', logo: 'img/logo-ego.png', size: 0.8, keep: true },
