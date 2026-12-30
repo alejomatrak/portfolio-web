@@ -39,7 +39,7 @@ const SECTIONS = [
         role: 'Expert in AI agents & automation',
         desc: 'I made this motion reel by hand in After Effects in four days. Then I directed AI agents to rebuild it as a live edit in one afternoon.',
         tools: ['Claude Code', 'JavaScript', 'Python', 'FFmpeg'],
-        file: 'videos/ai-agents-motion-reel.mp4?v=1',
+        file: 'videos/ai-agents-motion-reel.mp4?v=2',
         cover: 'img/ai-agents-motion-reel.jpg?v=2',
       },
       {
