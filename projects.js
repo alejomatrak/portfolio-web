@@ -29,7 +29,33 @@ const SECTIONS = [
   {
     id: 'ia-workflow',
     title: 'AI Workflow',
-    titleLogo: 'img/logo-ia-lg.png', // el título se muestra con este logo en vez de texto
+    titleLogo: 'img/logo-ia-lg.png',
+    client: 'AI agents & automation',
+    year: '2026',
+    items: [
+      {
+        title: 'AI Agents',
+        titleLogo: 'img/logo-ai-agents-lg.png?v=1', // también sirve en una pieza: rótulo en vez del título
+        role: 'Expert in AI agents & automation',
+        desc: 'I made this motion reel by hand in After Effects in four days. Then I directed AI agents to rebuild it as a live edit in one afternoon.',
+        tools: ['Claude Code', 'JavaScript', 'Python', 'FFmpeg'],
+        file: 'videos/ai-agents-motion-reel.mp4?v=1',
+        cover: 'img/ai-agents-motion-reel.jpg?v=2',
+      },
+      {
+        title: 'How My Agents Work',
+        role: 'AI workflow, from brief to delivery',
+        desc: 'My whole process, run by agents. They read the brief, break down the scripts, write new ones, create the visuals, edit, and deliver every format. I direct.',
+        tools: ['Claude Code', 'JavaScript', 'Python', 'FFmpeg'],
+        loop: { file: 'videos/ai-agents-workflow.mp4?v=2', poster: 'img/ai-agents-workflow.jpg?v=2' },
+        ratio: '1 / 1',
+      },
+    ],
+  },
+  {
+    id: 'generative-ai',
+    title: 'Generative AI',
+    titleLogo: 'img/logo-generative-ai-lg.png?v=1', // el título se muestra con este logo en vez de texto
     client: 'Generative AI',
     year: '2026',
     items: [
@@ -330,8 +356,9 @@ const REEL = {
 // Orden de la página. Cada línea es una fila: una sola marca ocupa todo el ancho; varias van en columnas.
 const FEED = [
   ['reel'],
-  ['motion-graphics'],
   ['ia-workflow'],
+  ['motion-graphics'],
+  ['generative-ai'],
   ['casa-medina'],
   ['huawei'],
   ['chapstick'],
@@ -347,8 +374,9 @@ const FEED = [
 // Si una marca no tiene logo todavía, se muestra el nombre en texto.
 // size: tamaño relativo del logo (1 = normal). Súbelo o bájalo para equilibrar la fila.
 const BRANDS = [
-  { name: 'motion graphics', open: 'motion-graphics', serif: true }, // en texto, con la cursiva (Instrument Serif)
   { name: 'AI Workflow', open: 'ia-workflow', logo: 'img/logo-ia.png', size: 1.9, keep: true }, // rótulo cromado años 2000
+  { name: 'motion graphics', open: 'motion-graphics', serif: true }, // en texto, con la cursiva (Instrument Serif)
+  { name: 'Generative AI', open: 'generative-ai', logo: 'img/logo-generative-ai.png?v=1', size: 2.1, keep: true }, // hermano del anterior
   { name: 'Four Seasons', open: 'casa-medina', logo: 'img/logo-fourseasons.svg', size: 1.45 },
   { name: 'Huawei', open: 'huawei', logo: 'img/logo-huawei.png', size: 1.5 },
   { name: 'ChapStick', open: 'chapstick', logo: 'img/logo-chapstick.png', size: 1.1, keep: true },

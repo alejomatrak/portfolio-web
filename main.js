@@ -1,3 +1,6 @@
+// Al entrar por un enlace a una sección no hay scroll suave: chocaba con el salto final y quedaba corrido.
+if (location.hash) document.documentElement.style.scrollBehavior = 'auto';
+
 // --- Logos de marcas en la portada ---
 // La misma fila va en el listón de la portada y en la barra fija que aparece al bajar.
 const brandsHTML = BRANDS.map((b) => `
@@ -97,4 +100,5 @@ watchLoops(document);
 addEventListener('load', () => {
   const target = location.hash && document.getElementById(location.hash.slice(1));
   if (target) target.scrollIntoView({ behavior: 'instant' });
+  document.documentElement.style.scrollBehavior = '';
 });

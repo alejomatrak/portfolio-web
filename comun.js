@@ -29,7 +29,7 @@ const media = (p) => (p.loop ? loop(p) : video(p));
 const card = (p) => `
     <div class="card" style="--r:${ratio(p)}">
       ${media(p)}
-      <p class="cap"><b>${p.title}</b><span>${p.group ? `<em>${p.group}, </em>` : ''}${p.role}</span></p>
+      <p class="cap${p.titleLogo ? ' logo' : ''}"><b>${p.titleLogo ? `<img src="${p.titleLogo}" alt="${p.title}">` : p.title}</b><span>${p.group ? `<em>${p.group}, </em>` : ''}${p.role}</span></p>
       ${p.versions ? `<div class="versions">${p.versions.map((v, k) => `<button data-file="${v.file}"${k ? '' : ' class="on"'}>${v.label}</button>`).join('')}</div>` : ''}
       ${text(p)}
     </div>`;

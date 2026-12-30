@@ -91,7 +91,7 @@ h2 { font-size: clamp(40px, 6vw, 84px); margin-bottom: 28px; }
    Al bajar, la capa nítida también se difumina. */
 .hero-bg { position: absolute; inset: 0; z-index: -1; }
 .hero-bg i { position: absolute; inset: 0; }
-.hero-bg .sharp, .hero-bg .soft { background: url(img/hero.jpg?v=20261225142951) 50% 60% / cover no-repeat; }
+.hero-bg .sharp, .hero-bg .soft { background: url(img/hero.jpg?v=20261230095054) 50% 60% / cover no-repeat; }
 .hero-bg .sharp { inset: -24px; filter: blur(calc(var(--p) * 18px)) brightness(calc(.95 - var(--p) * .35)); }
 .hero-bg .soft {
   inset: -24px; filter: blur(14px) brightness(.6);
@@ -314,6 +314,7 @@ h2 { font-size: clamp(40px, 6vw, 84px); margin-bottom: 28px; }
 .list-page main { padding: 56px var(--pad) 8px; }
 /* toda la lista cabe en la primera pantalla */
 .list { --row: clamp(54px, calc((100svh - 66px) / var(--n)), 108px); --gut: clamp(12px, 1.5vw, 24px); }
+.entry { scroll-margin-top: 56px; } /* el encabezado fijo no tapa la marca al llegar por enlace */
 .entry h2 { font-size: inherit; margin: 0; letter-spacing: 0; text-transform: none; }
 .entry h2 button { display: flex; align-items: center; gap: 24px; width: 100%; height: var(--row); padding: 0; text-align: left; transition: opacity .2s; }
 .entry h2 button:focus-visible { outline-offset: -3px; }
@@ -391,3 +392,15 @@ h2 { font-size: clamp(40px, 6vw, 84px); margin-bottom: 28px; }
   /* blancos cómodos para el dedo */
   .brands li a { display: flex; align-items: center; min-height: 44px; }
 }
+
+/* ---- AI Agents: dos piezas con su descripción siempre a la vista ---- */
+#ia-workflow .strip .desc { display: block; font-size: 16px; color: #c9c6c1; }
+#ia-workflow .strip .cap b { font-size: 17px; }
+@media (max-width: 700px) {
+  #ia-workflow .strip { flex-direction: column; align-items: stretch; gap: 36px; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  #ia-workflow .strip .card { width: 100%; }
+}
+
+/* Pieza con rótulo en vez de título (AI Agents). */
+.cap.logo { align-items: center; }
+.cap.logo b img { display: block; height: clamp(64px, 6.4vw, 96px); width: auto; margin: 0 0 6px -4px; }
